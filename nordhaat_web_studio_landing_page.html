@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nordhaat | Simple Websites at ₹999/mo • Quit Anytime</title>
+    <meta name="description" content="nordhaat by Abhishek Kumar — Simple, fast websites starting at ₹999/month with low maintenance, 6-month quit-anytime contract, or ₹9,999/month with full day-to-day operations.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Noto Sans Devanagari', 'sans-serif'],
+                    },
+                    colors: {
+                        nord: {
+                            bg: '#090d16',
+                            surface: '#0f1626',
+                            card: '#131c31',
+                            sky: '#38bdf8',
+                            teal: '#2dd4bf',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            background-color: #090d16;
+            color: #f8fafc;
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+        }
+        .glass-nav {
+            background: rgba(9, 13, 22, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+        }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(19, 28, 49, 0.85), rgba(13, 20, 36, 0.92));
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            backdrop-filter: blur(12px);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 20px 40px -15px rgba(2, 6, 23, 0.8), 0 0 25px -5px rgba(56, 189, 248, 0.14);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #2dd4bf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-grid {
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(45, 212, 191, 0.05) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+        .plan-option-card {
+            transition: all 0.2s ease;
+        }
+        .plan-option-card.active {
+            border-color: #38bdf8;
+            background: linear-gradient(145deg, rgba(56, 189, 248, 0.14), rgba(45, 212, 191, 0.08));
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+        }
+        .lang-pill-active {
+            background: linear-gradient(135deg, #38bdf8 0%, #2dd4bf 100%);
+            color: #090d16;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#38bdf8]/30 selection:text-white">
+
+    <!-- Sticky Header & Navigation -->
+    <header class="glass-nav fixed top-0 inset-x-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+                <!-- Brand Logo: Geometric 3D N Monogram + nordhaat -->
+                <a href="#" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none shrink-0">
+                    <svg class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="nordNLeft" x1="14" y1="12" x2="26" y2="52" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#0284c7"/>
+                            </linearGradient>
+                            <linearGradient id="nordNDiag" x1="18" y1="14" x2="46" y2="50" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#7dd3fc"/>
+                                <stop offset="50%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#2dd4bf"/>
+                            </linearGradient>
+                            <linearGradient id="nordNRight" x1="38" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#2dd4bf"/>
+                                <stop offset="100%" stop-color="#0d9488"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Outer Geometric Frame & Anchor Nodes -->
+                        <path d="M12 10H52V54H12V10Z" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="4 3"/>
+                        <path d="M8 20V8H20M44 8H56V20M56 44V56H44M20 56H8V44" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                        <rect x="6" y="6" width="4" height="4" rx="1" fill="#38bdf8"/>
+                        <rect x="54" y="6" width="4" height="4" rx="1" fill="#2dd4bf"/>
+                        <rect x="54" y="54" width="4" height="4" rx="1" fill="#38bdf8"/>
+                        <rect x="6" y="54" width="4" height="4" rx="1" fill="#2dd4bf"/>
+                        <!-- 3D Geometric N Monogram -->
+                        <polygon points="17,48 17,16 24,16 24,48" fill="url(#nordNLeft)"/>
+                        <polygon points="40,48 40,16 47,16 47,48" fill="url(#nordNRight)"/>
+                        <polygon points="17,16 24,16 47,48 40,48" fill="url(#nordNDiag)"/>
+                        <!-- Highlight Facet -->
+                        <polygon points="24,16 27,19 44,43 40,48" fill="#ffffff" fill-opacity="0.18"/>
+                    </svg>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-lg sm:text-2xl tracking-tight text-white leading-none">
+                            nord<span class="text-[#2dd4bf]">haat</span>
+                        </span>
+                        <span data-i18n="brandTagline" class="text-[10px] sm:text-[11px] font-medium text-slate-400 tracking-wider uppercase mt-0.5">
+                            Web Studio • India
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                    <a href="#pricing" data-i18n="navPricing" class="hover:text-[#38bdf8] transition-colors">Plans & Pricing</a>
+                    <a href="#contract" data-i18n="navContract" class="hover:text-[#38bdf8] transition-colors">6-Month Guarantee</a>
+                    <a href="#portfolio" data-i18n="navWork" class="hover:text-[#38bdf8] transition-colors">Work</a>
+                    <a href="#estimator" data-i18n="navEstimator" class="hover:text-[#38bdf8] transition-colors">Cost Estimator</a>
+                    <a href="#faq" data-i18n="navFaq" class="hover:text-[#38bdf8] transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Desktop Language Switcher + CTA -->
+                <div class="hidden md:flex items-center gap-3">
+                    <!-- Bilingual Toggle EN | हिंदी -->
+                    <div role="group" aria-label="Language Switcher" class="inline-flex items-center p-1 rounded-xl bg-slate-900/95 border border-slate-700/80">
+                        <button type="button" onclick="setLanguage('en')" class="lang-btn-en px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 transition-all">
+                            EN
+                        </button>
+                        <button type="button" onclick="setLanguage('hi')" class="lang-btn-hi px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 transition-all">
+                            हिंदी
+                        </button>
+                    </div>
+
+                    <a href="#contact" data-i18n="navCta" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-950 bg-gradient-to-r from-[#38bdf8] to-[#2dd4bf] hover:opacity-95 transition-all shadow-lg shadow-[#38bdf8]/20 whitespace-nowrap">
+                        Start at ₹999/mo
+                    </a>
+                </div>
+
+                <!-- Mobile Quick Language Toggle + Hamburger -->
+                <div class="flex md:hidden items-center gap-2">
+                    <div role="group" aria-label="Mobile Language Switcher" class="inline-flex items-center p-0.5 rounded-lg bg-slate-900/95 border border-slate-700/80">
+                        <button type="button" onclick="setLanguage('en')" class="lang-btn-en px-2 py-1.5 rounded-md text-[11px] font-semibold text-slate-300 transition-all min-h-[34px]">
+                            EN
+                        </button>
+                        <button type="button" onclick="setLanguage('hi')" class="lang-btn-hi px-2 py-1.5 rounded-md text-[11px] font-semibold text-slate-300 transition-all min-h-[34px]">
+                            हिंदी
+                        </button>
+                    </div>
+
+                    <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle Menu" class="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-700/80 bg-slate-900/80 text-slate-200 hover:text-white hover:border-[#38bdf8]/50 focus:outline-none">
+                        <i id="menu-icon-open" data-lucide="menu" class="w-6 h-6"></i>
+                        <i id="menu-icon-close" data-lucide="x" class="w-6 h-6 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/90 bg-[#090d16]/98 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-800 mb-2">
+                <span data-i18n="mobileLangLabel" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Language / भाषा</span>
+                <div class="inline-flex items-center p-1 rounded-lg bg-slate-950 border border-slate-700/80">
+                    <button type="button" onclick="setLanguage('en')" class="lang-btn-en px-3 py-1.5 rounded-md text-xs font-semibold text-slate-300 transition-all">
+                        English
+                    </button>
+                    <button type="button" onclick="setLanguage('hi')" class="lang-btn-hi px-3 py-1.5 rounded-md text-xs font-semibold text-slate-300 transition-all">
+                        हिंदी
+                    </button>
+                </div>
+            </div>
+
+            <a href="#pricing" data-i18n="navPricing" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-[#38bdf8]">Plans & Pricing</a>
+            <a href="#contract" data-i18n="mobileNavContract" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-[#38bdf8]">6-Month Quit-Anytime Contract</a>
+            <a href="#portfolio" data-i18n="mobileNavWork" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-[#38bdf8]">Simple Website Showcase</a>
+            <a href="#estimator" data-i18n="mobileNavEstimator" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-[#38bdf8]">Interactive Plan Estimator</a>
+            <a href="#faq" data-i18n="navFaq" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-[#38bdf8]">FAQs</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-nav-link flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-xl text-base font-bold text-slate-950 bg-gradient-to-r from-[#38bdf8] to-[#2dd4bf]">
+                    <span data-i18n="mobileCta">Launch Your Site — ₹999/mo</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 hero-grid overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[90vw] max-w-3xl h-72 rounded-full bg-[#38bdf8]/15 blur-[110px]"></div>
+        <div class="pointer-events-none absolute top-40 right-0 w-[70vw] max-w-md h-72 rounded-full bg-[#2dd4bf]/10 blur-[110px]"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Trust Pill -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-[#38bdf8]/30 text-xs sm:text-sm font-medium text-slate-200 mb-6 shadow-md">
+                <span class="w-2 h-2 rounded-full bg-[#2dd4bf] animate-pulse"></span>
+                <span data-i18n="heroBadge">Zero Heavy Upfront Fees • 6-Month Quit-Anytime Agreement</span>
+            </div>
+
+            <h1 class="font-display font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-[1.15]" style="font-size: clamp(2.1rem, 5vw, 3.9rem);">
+                <span data-i18n="heroTitlePre">Clean, Fast Websites for </span>
+                <span class="gradient-text" data-i18n="heroTitleHighlight">₹999/Month</span><span data-i18n="heroTitlePost">. Quit Anytime.</span>
+            </h1>
+
+            <p data-i18n-html="heroSubtitle" class="mt-5 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                Built for small businesses, founders, and local brands who want a clean, mobile-ready website with low maintenance—backed by a transparent <strong class="text-white">6-month contract</strong> where you can walk away whenever you want. Need daily management? Upgrade to <strong class="text-[#2dd4bf]">₹9,999/mo</strong> for full day-to-day operations.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-md sm:max-w-none mx-auto">
+                <a href="#pricing" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl text-base font-bold text-slate-950 bg-gradient-to-r from-[#38bdf8] to-[#2dd4bf] hover:opacity-95 transition-all shadow-xl shadow-[#38bdf8]/25">
+                    <span data-i18n="heroCtaPrimary">Explore ₹999/mo Plan</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="#estimator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl text-base font-semibold text-white bg-slate-900/90 border border-slate-700 hover:border-[#38bdf8]/50 transition-all">
+                    <i data-lucide="calculator" class="w-5 h-5 text-[#38bdf8]"></i>
+                    <span data-i18n="heroCtaSecondary">Estimate Your Plan</span>
+                </a>
+            </div>
+
+            <!-- Key Highlights Strip -->
+            <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 max-w-5xl mx-auto text-left">
+                <div class="glass-card rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center gap-2.5 text-[#38bdf8] mb-1.5">
+                        <i data-lucide="indian-rupee" class="w-5 h-5 shrink-0"></i>
+                        <span data-i18n="stat1Title" class="font-display font-bold text-lg sm:text-xl text-white">₹999/mo</span>
+                    </div>
+                    <p data-i18n="stat1Desc" class="text-xs sm:text-sm text-slate-400">Simple website subscription with low maintenance included.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center gap-2.5 text-[#2dd4bf] mb-1.5">
+                        <i data-lucide="shield-check" class="w-5 h-5 shrink-0"></i>
+                        <span data-i18n="stat2Title" class="font-display font-bold text-lg sm:text-xl text-white">Quit Anytime</span>
+                    </div>
+                    <p data-i18n="stat2Desc" class="text-xs sm:text-sm text-slate-400">6-month agreement with zero lock-in or cancellation penalties.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center gap-2.5 text-[#38bdf8] mb-1.5">
+                        <i data-lucide="activity" class="w-5 h-5 shrink-0"></i>
+                        <span data-i18n="stat3Title" class="font-display font-bold text-lg sm:text-xl text-white">₹9,999/mo</span>
+                    </div>
+                    <p data-i18n="stat3Desc" class="text-xs sm:text-sm text-slate-400">Optional upgrade with full day-to-day website operations.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center gap-2.5 text-[#2dd4bf] mb-1.5">
+                        <i data-lucide="layers" class="w-5 h-5 shrink-0"></i>
+                        <span data-i18n="stat4Title" class="font-display font-bold text-lg sm:text-xl text-white">Custom Builds</span>
+                    </div>
+                    <p data-i18n="stat4Desc" class="text-xs sm:text-sm text-slate-400">Need complex features? Tailored quotes based on exact scope.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transparent Pricing Section -->
+    <section id="pricing" class="py-16 sm:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <span data-i18n="pricingKicker" class="text-xs font-bold tracking-widest uppercase text-[#38bdf8]">Honest, Straightforward Pricing</span>
+                <h2 data-i18n="pricingHeading" class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-white">
+                    Simple Websites Stay Affordable. Complex Apps Are Quoted Fairly.
+                </h2>
+                <p data-i18n="pricingSub" class="mt-3 text-sm sm:text-base text-slate-400">
+                    No hidden retainers. Choose our ₹999/month simple website plan, add day-to-day operations for ₹9,999/month, or request a custom quote for complex platforms.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+                <!-- Plan 1: ₹999/month Simple Website -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative border-[#38bdf8]/40 ring-1 ring-[#38bdf8]/20">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span data-i18n="p1Badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/30">
+                                Most Popular • Simple Sites
+                            </span>
+                            <span data-i18n="p1Tag" class="text-xs font-medium text-slate-400">6-Mo Quit Anytime</span>
+                        </div>
+                        <h3 data-i18n="p1Title" class="font-display font-bold text-xl sm:text-2xl text-white">Simple Website + Low Maintenance</h3>
+                        <p data-i18n="p1Desc" class="mt-2 text-sm text-slate-400">Ideal for local businesses, portfolios, clinics, consultants, and service landing pages.</p>
+
+                        <div class="mt-6 pb-6 border-b border-slate-800 flex items-baseline gap-1.5">
+                            <span class="font-display font-extrabold text-4xl sm:text-5xl text-white">₹999</span>
+                            <span data-i18n="perMonth" class="text-slate-400 font-medium">/ month</span>
+                        </div>
+
+                        <ul class="mt-6 space-y-3.5 text-sm text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#2dd4bf] shrink-0 mt-0.5"></i>
+                                <span data-i18n="p1F1">Clean, fast-loading responsive website (up to 5 simple pages)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#2dd4bf] shrink-0 mt-0.5"></i>
+                                <span data-i18n-html="p1F2"><strong>Low Maintenance Included:</strong> Uptime monitoring, SSL security & basic bug fixes</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#2dd4bf] shrink-0 mt-0.5"></i>
+                                <span data-i18n-html="p1F3"><strong>6-Month Contract:</strong> Quit at any time with zero exit fees</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#2dd4bf] shrink-0 mt-0.5"></i>
+                                <span data-i18n="p1F4">Mobile-first layout, WhatsApp click-to-chat & contact inquiry form</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-slate-500">
+                                <i data-lucide="minus-circle" class="w-5 h-5 text-slate-600 shrink-0 mt-0.5"></i>
+                                <span data-i18n="p1F5">Excludes daily content edits or custom web app logic</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8">
+                        <button type="button" onclick="selectPlanAndScroll('simple')" data-i18n="p1Btn" class="w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-[#38bdf8] to-[#2dd4bf] hover:opacity-95 transition-all shadow-lg shadow-[#38bdf8]/20">
+                            Choose ₹999/mo Plan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Plan 2: ₹9,999/month High Maintenance + Day-to-Day Operations -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative border-[#2dd4bf]/40">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span data-i18n="p2Badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#2dd4bf]/15 text-[#2dd4bf] border border-[#2dd4bf]/30">
+                                Full Care + Daily Ops
+                            </span>
+                            <span data-i18n="p2Tag" class="text-xs font-medium text-slate-400">Hands-Free Management</span>
+                        </div>
+                        <h3 data-i18n="p2Title" class="font-display font-bold text-xl sm:text-2xl text-white">High Maintenance & Day-to-Day Operations</h3>
+                        <p data-i18n="p2Desc" class="mt-2 text-sm text-slate-400">For active businesses that want us running their website's daily tasks and updates every single day.</p>
+
+                        <div class="mt-6 pb-6 border-b border-slate-800 flex items-baseline gap-1.5">
+                            <span class="font-display font-extrabold text-4xl sm:text-5xl text-white">₹9,999</span>
+                            <span data-i18n="perMonth" class="text-slate-400 font-medium">/ month</span>
+                        </div>
+
+                        <ul class="mt-6 space-y-3.5 text-sm text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#38bdf8] shrink-0 mt-0.5"></i>
+                                <span data-i18n="p2F1">Everything in the ₹999/month Simple Website plan</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#38bdf8] shrink-0 mt-0.5"></i>
+                                <span data-i18n-html="p2F2"><strong>Day-to-Day Website Operations:</strong> Daily text, banner, offer & price updates</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#38bdf8] shrink-0 mt-0.5"></i>
+                                <span data-i18n-html="p2F3"><strong>Routine Site Administration:</strong> Daily backups, speed tuning & content publishing</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#38bdf8] shrink-0 mt-0.5"></i>
+                                <span data-i18n="p2F4">Priority same-day support directly with Abhishek Kumar</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#38bdf8] shrink-0 mt-0.5"></i>
+                                <span data-i18n="p2F5">Same 6-month quit-anytime freedom — downgrade or cancel anytime</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8">
+                        <button type="button" onclick="selectPlanAndScroll('high')" data-i18n="p2Btn" class="w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base text-white bg-slate-800/90 border border-[#2dd4bf]/50 hover:bg-[#2dd4bf]/15 transition-all">
+                            Choose ₹9,999/mo Plan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Plan 3: Custom Quote for Complex Websites -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span data-i18n="p3Badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">
+                                Custom Architecture
+                            </span>
+                            <span data-i18n="p3Tag" class="text-xs font-medium text-slate-400">Scope-Based</span>
+                        </div>
+                        <h3 data-i18n="p3Title" class="font-display font-bold text-xl sm:text-2xl text-white">Complex Websites & Web Apps</h3>
+                        <p data-i18n="p3Desc" class="mt-2 text-sm text-slate-400">Our ₹999/mo plan covers simple websites only. Complex builds are priced transparently based on what you need.</p>
+
+                        <div class="mt-6 pb-6 border-b border-slate-800 flex items-baseline gap-1.5">
+                            <span data-i18n="p3Price" class="font-display font-extrabold text-3xl sm:text-4xl text-white">Custom Quote</span>
+                        </div>
+
+                        <ul class="mt-6 space-y-3.5 text-sm text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="cpu" class="w-5 h-5 text-[#38bdf8] shrink-0 mt-0.5"></i>
+                                <span data-i18n="p3F1">Multi-vendor marketplaces, custom SaaS dashboards & portals</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="database" class="w-5 h-5 text-[#38bdf8] shrink-0 mt-0.5"></i>
+                                <span data-i18n="p3F2">Complex databases, user authentication & role permissions</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="credit-card" class="w-5 h-5 text-[#38bdf8] shrink-0 mt-0.5"></i>
+                                <span data-i18n="p3F3">Custom payment workflows, API integrations & booking engines</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="file-check" class="w-5 h-5 text-[#2dd4bf] shrink-0 mt-0.5"></i>
+                                <span data-i18n="p3F4">Clear milestone pricing — pay only for the exact features you need</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8">
+                        <button type="button" onclick="selectPlanAndScroll('complex')" data-i18n="p3Btn" class="w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base text-slate-200 bg-slate-900 border border-slate-700 hover:border-[#38bdf8]/50 hover:text-white transition-all">
+                            Request Custom Quote
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6-Month Quit-Anytime Contract Section -->
+    <section id="contract" class="py-16 sm:py-24 bg-[#0b101d] border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5">
+                    <span data-i18n="contractKicker" class="text-xs font-bold tracking-widest uppercase text-[#2dd4bf]">Client-First Terms</span>
+                    <h2 data-i18n="contractHeading" class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+                        Our 6-Month Contract Where You Can Quit Anytime.
+                    </h2>
+                    <p data-i18n-html="contractDesc" class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+                        Most agencies trap you in rigid yearly contracts or demand ₹30,000+ upfront before writing a single line of code. At <strong class="text-white">nordhaat</strong>, our 6-month agreement gives you predictable monthly billing with total freedom to exit whenever you choose.
+                    </p>
+                    <div class="mt-6 p-4 rounded-2xl bg-slate-900/90 border border-[#38bdf8]/25 flex items-start gap-3.5">
+                        <i data-lucide="info" class="w-5 h-5 text-[#38bdf8] shrink-0 mt-0.5"></i>
+                        <p data-i18n-html="contractNote" class="text-xs sm:text-sm text-slate-300">
+                            <strong class="text-white">Simple vs. Complex Rule:</strong> The ₹999/month subscription applies strictly to simple websites. If your project requires complex functionality, we provide a clear custom quote before starting.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    <div class="glass-card rounded-2xl p-5 sm:p-6">
+                        <div class="w-10 h-10 rounded-xl bg-[#38bdf8]/15 border border-[#38bdf8]/30 flex items-center justify-center text-[#38bdf8] font-display font-bold mb-4">
+                            01
+                        </div>
+                        <h3 data-i18n="cStep1Title" class="font-display font-bold text-lg text-white">Launch at ₹999/mo</h3>
+                        <p data-i18n="cStep1Desc" class="mt-2 text-sm text-slate-400">We design, build, and deploy your simple website with low maintenance included from day one.</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-5 sm:p-6">
+                        <div class="w-10 h-10 rounded-xl bg-[#2dd4bf]/15 border border-[#2dd4bf]/30 flex items-center justify-center text-[#2dd4bf] font-display font-bold mb-4">
+                            02
+                        </div>
+                        <h3 data-i18n="cStep2Title" class="font-display font-bold text-lg text-white">6-Month Term Structure</h3>
+                        <p data-i18n="cStep2Desc" class="mt-2 text-sm text-slate-400">Your rate stays locked at ₹999/month throughout the 6-month term—no surprise price hikes.</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-5 sm:p-6">
+                        <div class="w-10 h-10 rounded-xl bg-[#38bdf8]/15 border border-[#38bdf8]/30 flex items-center justify-center text-[#38bdf8] font-display font-bold mb-4">
+                            03
+                        </div>
+                        <h3 data-i18n="cStep3Title" class="font-display font-bold text-lg text-white">Quit Anytime Guarantee</h3>
+                        <p data-i18n="cStep3Desc" class="mt-2 text-sm text-slate-400">Not satisfied or closing your project? Cancel in Month 1, 2, or 5—zero cancellation penalties.</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-5 sm:p-6">
+                        <div class="w-10 h-10 rounded-xl bg-[#2dd4bf]/15 border border-[#2dd4bf]/30 flex items-center justify-center text-[#2dd4bf] font-display font-bold mb-4">
+                            04
+                        </div>
+                        <h3 data-i18n="cStep4Title" class="font-display font-bold text-lg text-white">Switch Maintenance Anytime</h3>
+                        <p data-i18n="cStep4Desc" class="mt-2 text-sm text-slate-400">Add ₹9,999/month whenever you need day-to-day operations, and drop back to ₹999/month anytime.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio / Simple Website Examples -->
+    <section id="portfolio" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span data-i18n="portKicker" class="text-xs font-bold tracking-widest uppercase text-[#38bdf8]">What You Get for ₹999/mo</span>
+                    <h2 data-i18n="portHeading" class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-white">
+                        Examples of Simple Websites We Build
+                    </h2>
+                </div>
+                <p data-i18n="portSub" class="text-sm text-slate-400 max-w-md">
+                    Clean typography, fast mobile load times, clear call-to-actions, and zero bloat—built to convert visitors into customers.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col">
+                    <div class="h-44 bg-gradient-to-br from-slate-900 via-[#0f233c] to-[#11333b] p-5 flex flex-col justify-between border-b border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <span data-i18n="w1Badge" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#38bdf8]/20 text-[#38bdf8]">₹999/mo Plan</span>
+                            <span data-i18n="w1Meta" class="text-xs text-slate-400">3 Pages • 0.8s Load</span>
+                        </div>
+                        <div>
+                            <div class="w-10 h-1.5 rounded-full bg-[#38bdf8] mb-2"></div>
+                            <p data-i18n="w1Title" class="font-display font-bold text-lg text-white">Local Clinic & Dental Studio</p>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <p data-i18n="w1Desc" class="text-sm text-slate-400">Service showcase, doctor profile, clinic hours, Google Maps location, and instant WhatsApp appointment button.</p>
+                        <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-300">
+                            <span data-i18n="w1FootL">Low Maintenance Included</span>
+                            <span data-i18n="w1FootR" class="text-[#2dd4bf] font-semibold">Simple Tier</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col">
+                    <div class="h-44 bg-gradient-to-br from-slate-900 via-[#12263a] to-[#0f3433] p-5 flex flex-col justify-between border-b border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <span data-i18n="w2Badge" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#2dd4bf]/20 text-[#2dd4bf]">₹9,999/mo Plan</span>
+                            <span data-i18n="w2Meta" class="text-xs text-slate-400">Daily Ops Active</span>
+                        </div>
+                        <div>
+                            <div class="w-10 h-1.5 rounded-full bg-[#2dd4bf] mb-2"></div>
+                            <p data-i18n="w2Title" class="font-display font-bold text-lg text-white">Retail Catalogue & Offer Portal</p>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <p data-i18n="w2Desc" class="text-sm text-slate-400">Product showcase updated daily by our team—fresh festive banners, daily price updates, and active lead routing.</p>
+                        <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-300">
+                            <span data-i18n="w2FootL">Day-to-Day Operations</span>
+                            <span data-i18n="w2FootR" class="text-[#38bdf8] font-semibold">High-Care Tier</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col">
+                    <div class="h-44 bg-gradient-to-br from-slate-900 via-[#1a2238] to-[#162a3a] p-5 flex flex-col justify-between border-b border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <span data-i18n="w3Badge" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-slate-200">Custom Quote</span>
+                            <span data-i18n="w3Meta" class="text-xs text-slate-400">Full-Stack Build</span>
+                        </div>
+                        <div>
+                            <div class="w-10 h-1.5 rounded-full bg-sky-400 mb-2"></div>
+                            <p data-i18n="w3Title" class="font-display font-bold text-lg text-white">Custom Booking & SaaS Platform</p>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <p data-i18n="w3Desc" class="text-sm text-slate-400">User logins, automated payment gateways, custom admin dashboards, and database workflows tailored to your business.</p>
+                        <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-300">
+                            <span data-i18n="w3FootL">Scope-Based Pricing</span>
+                            <span data-i18n="w3FootR" class="text-slate-300 font-semibold">Complex Tier</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Plan & Maintenance Cost Estimator -->
+    <section id="estimator" class="py-16 sm:py-24 bg-[#0b101d] border-y border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                <span data-i18n="estKicker" class="text-xs font-bold tracking-widest uppercase text-[#2dd4bf]">Interactive Calculator</span>
+                <h2 data-i18n="estHeading" class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-white">
+                    Estimate Your Monthly Website Cost
+                </h2>
+                <p data-i18n="estSub" class="mt-3 text-sm sm:text-base text-slate-400">
+                    Select your website complexity and maintenance preference to see your exact monthly commitment.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Controls -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <label data-i18n="estStep1" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">1. Select Website Complexity</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button type="button" id="est-type-simple" onclick="setEstimatorType('simple')" class="plan-option-card active text-left p-4 rounded-2xl border border-slate-700/80 bg-slate-900/70">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span data-i18n="estSimpleTitle" class="font-display font-bold text-white">Simple Website</span>
+                                        <span class="text-xs font-bold text-[#2dd4bf] shrink-0">₹999/mo</span>
+                                    </div>
+                                    <p data-i18n="estSimpleDesc" class="text-xs text-slate-400 mt-1">Up to 5 pages, informational, portfolio, or business landing page.</p>
+                                </button>
+
+                                <button type="button" id="est-type-complex" onclick="setEstimatorType('complex')" class="plan-option-card text-left p-4 rounded-2xl border border-slate-700/80 bg-slate-900/70">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span data-i18n="estComplexTitle" class="font-display font-bold text-white">Complex Website</span>
+                                        <span data-i18n="estCustomTag" class="text-xs font-bold text-[#38bdf8] shrink-0">Custom</span>
+                                    </div>
+                                    <p data-i18n="estComplexDesc" class="text-xs text-slate-400 mt-1">E-commerce, user dashboards, custom database, or API logic.</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="est-maintenance-group">
+                            <label data-i18n="estStep2" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">2. Choose Maintenance & Operations Level</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button type="button" id="est-maint-low" onclick="setEstimatorMaint('low')" class="plan-option-card active text-left p-4 rounded-2xl border border-slate-700/80 bg-slate-900/70">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span data-i18n="estLowTitle" class="font-display font-bold text-white">Low Maintenance</span>
+                                        <span data-i18n="estIncludedTag" class="text-xs font-bold text-[#2dd4bf] shrink-0">Included</span>
+                                    </div>
+                                    <p data-i18n="estLowDesc" class="text-xs text-slate-400 mt-1">SSL, uptime monitoring & essential security checks included.</p>
+                                </button>
+
+                                <button type="button" id="est-maint-high" onclick="setEstimatorMaint('high')" class="plan-option-card text-left p-4 rounded-2xl border border-slate-700/80 bg-slate-900/70">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span data-i18n="estHighTitle" class="font-display font-bold text-white">High Maintenance</span>
+                                        <span class="text-xs font-bold text-[#38bdf8] shrink-0">₹9,999/mo</span>
+                                    </div>
+                                    <p data-i18n="estHighDesc" class="text-xs text-slate-400 mt-1">Full day-to-day website operations, daily edits & active management.</p>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary Box -->
+                    <div class="lg:col-span-5 bg-slate-950/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <span id="est-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/30">
+                                Simple Website + Low Maintenance
+                            </span>
+                            <div class="mt-4 flex items-baseline gap-1.5">
+                                <span id="est-price" class="font-display font-extrabold text-4xl sm:text-5xl text-white">₹999</span>
+                                <span id="est-period" class="text-sm text-slate-400">/ month</span>
+                            </div>
+                            <p id="est-summary" class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Includes a clean simple website with low maintenance under a 6-month quit-anytime agreement.
+                            </p>
+                            <div class="mt-4 pt-4 border-t border-slate-800/90 space-y-2 text-xs text-slate-400">
+                                <div class="flex justify-between gap-2">
+                                    <span data-i18n="estTermLabel">Contract Term:</span>
+                                    <span data-i18n="estTermVal" class="text-white font-semibold text-right">6 Months (Quit Anytime)</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span data-i18n="estPenaltyLabel">Cancellation Penalty:</span>
+                                    <span data-i18n="estPenaltyVal" class="text-[#2dd4bf] font-semibold text-right">₹0 (Zero Lock-In)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="applyEstimateToForm()" data-i18n="estLockBtn" class="mt-6 w-full py-3.5 px-5 rounded-xl font-bold text-sm text-slate-950 bg-gradient-to-r from-[#38bdf8] to-[#2dd4bf] hover:opacity-95 transition-all">
+                            Lock In This Plan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive FAQ Accordion -->
+    <section id="faq" class="py-16 sm:py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span data-i18n="faqKicker" class="text-xs font-bold tracking-widest uppercase text-[#38bdf8]">Clear Answers</span>
+                <h2 data-i18n="faqHeading" class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-white">
+                    Frequently Asked Questions
+                </h2>
+            </div>
+
+            <div class="space-y-3.5" id="faq-container">
+                <!-- FAQ 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-white">
+                        <span data-i18n="faq1Q">How does the 6-month quit-anytime contract work?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-[#38bdf8] shrink-0 transition-transform duration-200"></i>
+                    </button>
+                    <div data-i18n="faq1A" class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-3">
+                        We sign a straightforward 6-month service agreement that locks in your ₹999/month rate. However, unlike traditional agencies, you are never trapped—you have the full right to cancel and quit the contract at any time with zero cancellation fees.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-white">
+                        <span data-i18n="faq2Q">What is included in ₹999/month vs. ₹9,999/month?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-[#38bdf8] shrink-0 transition-transform duration-200"></i>
+                    </button>
+                    <div data-i18n-html="faq2A" class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-3">
+                        The <strong>₹999/month</strong> plan gives you a complete simple website with <strong>low maintenance</strong> (SSL security, uptime checks, and critical bug fixes). If you want our team handling <strong>day-to-day website operations</strong>—such as daily content updates, offer/price changes, banner swaps, and daily site management—you can upgrade to the <strong>₹9,999/month</strong> High-Maintenance plan anytime.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-white">
+                        <span data-i18n="faq3Q">What counts as a "Simple Website" vs. a "Complex Website"?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-[#38bdf8] shrink-0 transition-transform duration-200"></i>
+                    </button>
+                    <div data-i18n-html="faq3A" class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-3">
+                        A <strong>Simple Website</strong> is a clean business profile, portfolio, clinic/service site, or landing page (up to 5 pages) without heavy backend software. A <strong>Complex Website</strong> includes custom e-commerce stores, user logins/dashboards, booking engines, or custom databases—for those, pricing depends on the exact features you need.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-white">
+                        <span data-i18n="faq4Q">Can I start on ₹999/month and upgrade to ₹9,999/month later?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-[#38bdf8] shrink-0 transition-transform duration-200"></i>
+                    </button>
+                    <div data-i18n="faq4A" class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-3">
+                        Yes! You can launch your simple website at ₹999/month and activate the ₹9,999/month day-to-day operations upgrade during busy seasons or product launches, then switch back whenever you no longer need daily hands-on operations.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Project Inquiry Section -->
+    <section id="contact" class="py-16 sm:py-24 bg-[#0b101d] border-t border-slate-800/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span data-i18n="contactKicker" class="text-xs font-bold tracking-widest uppercase text-[#2dd4bf]">Start Today</span>
+                <h2 data-i18n="contactHeading" class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-white">
+                    Launch Your Website with nordhaat
+                </h2>
+                <p data-i18n-html="contactSub" class="mt-3 text-sm sm:text-base text-slate-400">
+                    Reach out directly to founder <strong class="text-white">Abhishek Kumar</strong> or send your requirements below.
+                </p>
+            </div>
+
+            <!-- Direct Founder Contact Strip -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-8">
+                <a href="mailto:store@nordhaat.in" class="glass-card rounded-2xl p-4 flex items-center gap-3.5 hover:border-[#38bdf8]/50 transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-[#38bdf8]/15 border border-[#38bdf8]/30 flex items-center justify-center text-[#38bdf8] shrink-0">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p data-i18n="directEmailLabel" class="text-xs text-slate-400">Direct Email</p>
+                        <p class="text-sm font-bold text-white truncate">store@nordhaat.in</p>
+                    </div>
+                </a>
+                <a href="tel:+919334864695" class="glass-card rounded-2xl p-4 flex items-center gap-3.5 hover:border-[#2dd4bf]/50 transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-[#2dd4bf]/15 border border-[#2dd4bf]/30 flex items-center justify-center text-[#2dd4bf] shrink-0">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p data-i18n="directPhoneLabel" class="text-xs text-slate-400">Call / WhatsApp</p>
+                        <p class="text-sm font-bold text-white truncate">+91 9334864695</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Inquiry Form -->
+            <div class="glass-card rounded-3xl p-6 sm:p-10">
+                <form id="inquiry-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="client-name" data-i18n="formNameLabel" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Your Name *</label>
+                            <input type="text" id="client-name" required placeholder="e.g. Rohan Sharma" class="w-full px-4 py-3.5 rounded-xl bg-slate-950/90 border border-slate-700/90 text-base sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#38bdf8]">
+                        </div>
+                        <div>
+                            <label for="client-contact" data-i18n="formContactLabel" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Phone or Email *</label>
+                            <input type="text" id="client-contact" required placeholder="e.g. +91 98765 43210" class="w-full px-4 py-3.5 rounded-xl bg-slate-950/90 border border-slate-700/90 text-base sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#38bdf8]">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="selected-plan" data-i18n="formPlanLabel" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Select Plan</label>
+                        <select id="selected-plan" class="w-full px-4 py-3.5 rounded-xl bg-slate-950/90 border border-slate-700/90 text-base sm:text-sm text-white focus:outline-none focus:border-[#38bdf8]">
+                            <option id="opt-plan-0" value="Simple Website + Low Maintenance (₹999/month • 6-Mo Quit Anytime)">Simple Website + Low Maintenance (₹999/month • 6-Mo Quit Anytime)</option>
+                            <option id="opt-plan-1" value="High Maintenance + Day-to-Day Operations (₹9,999/month)">High Maintenance + Day-to-Day Operations (₹9,999/month)</option>
+                            <option id="opt-plan-2" value="Complex Website / Custom Application (Custom Quote)">Complex Website / Custom Application (Custom Quote)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="project-details" data-i18n="formDetailsLabel" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Tell Us About Your Website</label>
+                        <textarea id="project-details" rows="4" placeholder="Describe your business, pages needed, or any custom features..." class="w-full px-4 py-3.5 rounded-xl bg-slate-950/90 border border-slate-700/90 text-base sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#38bdf8]"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 px-6 rounded-xl font-bold text-base text-slate-950 bg-gradient-to-r from-[#38bdf8] to-[#2dd4bf] hover:opacity-95 transition-all shadow-xl shadow-[#38bdf8]/20 flex items-center justify-center gap-2">
+                        <span data-i18n="formSubmitBtn">Send Project Request</span>
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+
+                <!-- Custom Confirmation Message Box (No alert()) -->
+                <div id="form-feedback" class="hidden mt-6 p-5 rounded-2xl bg-[#2dd4bf]/10 border border-[#2dd4bf]/40 text-sm text-slate-200">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-[#2dd4bf] shrink-0 mt-0.5"></i>
+                        <div>
+                            <p data-i18n="feedbackHeading" class="font-bold text-white">Request Prepared for Abhishek Kumar!</p>
+                            <p id="form-feedback-text" class="mt-1 text-slate-300"></p>
+                            <div class="mt-3 flex flex-wrap gap-3">
+                                <a id="mailto-launch" href="mailto:store@nordhaat.in" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#38bdf8] text-slate-950 font-bold text-xs">
+                                    <span data-i18n="feedbackOpenEmail">Open in Email App</span>
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with Razorpay-Ready Legal Policy Links -->
+    <footer class="py-10 border-t border-slate-800/90 bg-[#070a12]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M8 20V8H20M44 8H56V20M56 44V56H44M20 56H8V44" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+                        <polygon points="17,48 17,16 24,16 24,48" fill="#38bdf8"/>
+                        <polygon points="40,48 40,16 47,16 47,48" fill="#2dd4bf"/>
+                        <polygon points="17,16 24,16 47,48 40,48" fill="#7dd3fc"/>
+                    </svg>
+                    <div>
+                        <p class="font-display font-extrabold text-lg text-white leading-none">
+                            nord<span class="text-[#2dd4bf]">haat</span>
+                        </p>
+                        <p class="text-xs text-slate-400 mt-1">
+                            <span data-i18n="footerFounded">Founded by</span> <strong class="text-slate-200">Abhishek Kumar</strong> • <a href="mailto:store@nordhaat.in" class="hover:text-[#38bdf8]">store@nordhaat.in</a> • <a href="tel:+919334864695" class="hover:text-[#2dd4bf]">+91 9334864695</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Razorpay Compliance Policy Triggers -->
+                <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-slate-400">
+                    <button type="button" onclick="openPolicyModal('privacy')" data-i18n="policyPrivacyLink" class="hover:text-[#38bdf8] transition-colors">Privacy Policy</button>
+                    <span class="text-slate-700">•</span>
+                    <button type="button" onclick="openPolicyModal('terms')" data-i18n="policyTermsLink" class="hover:text-[#38bdf8] transition-colors">Terms & Conditions</button>
+                    <span class="text-slate-700">•</span>
+                    <button type="button" onclick="openPolicyModal('refund')" data-i18n="policyRefundLink" class="hover:text-[#38bdf8] transition-colors">Refund & Cancellation Policy</button>
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+                <p data-i18n="footerCopy">© 2026 nordhaat. Simple websites at ₹999/mo • 6-month quit-anytime agreement.</p>
+                <p data-i18n="footerJurisdiction">Patna, Bihar, India • Billing in INR (₹)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Legal Policy Modal (Razorpay Verification Ready) -->
+    <div id="policy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title">
+        <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden border border-slate-700 shadow-2xl">
+            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-4">
+                <h3 id="policy-modal-title" class="font-display font-bold text-lg sm:text-xl text-white">Policy</h3>
+                <button type="button" onclick="closePolicyModal()" aria-label="Close modal" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="policy-modal-body" class="p-6 overflow-y-auto text-sm text-slate-300 space-y-3 leading-relaxed"></div>
+            <div class="px-6 py-4 border-t border-slate-800 flex justify-end">
+                <button type="button" onclick="closePolicyModal()" data-i18n="modalCloseBtn" class="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-950 bg-gradient-to-r from-[#38bdf8] to-[#2dd4bf]">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Bilingual Translations Dictionary (English & Natural Hindi)
+        const translations = {
+            en: {
+                pageTitle: "nordhaat | Simple Websites at ₹999/mo • Quit Anytime",
+                brandTagline: "Web Studio • India",
+                navPricing: "Plans & Pricing",
+                navContract: "6-Month Guarantee",
+                navWork: "Work",
+                navEstimator: "Cost Estimator",
+                navFaq: "FAQ",
+                navCta: "Start at ₹999/mo",
+                mobileLangLabel: "Language / भाषा",
+                mobileNavContract: "6-Month Quit-Anytime Contract",
+                mobileNavWork: "Simple Website Showcase",
+                mobileNavEstimator: "Interactive Plan Estimator",
+                mobileCta: "Launch Your Site — ₹999/mo",
+
+                heroBadge: "Zero Heavy Upfront Fees • 6-Month Quit-Anytime Agreement",
+                heroTitlePre: "Clean, Fast Websites for ",
+                heroTitleHighlight: "₹999/Month",
+                heroTitlePost: ". Quit Anytime.",
+                heroSubtitle: "Built for small businesses, founders, and local brands who want a clean, mobile-ready website with low maintenance—backed by a transparent <strong class=\"text-white\">6-month contract</strong> where you can walk away whenever you want. Need daily management? Upgrade to <strong class=\"text-[#2dd4bf]\">₹9,999/mo</strong> for full day-to-day operations.",
+                heroCtaPrimary: "Explore ₹999/mo Plan",
+                heroCtaSecondary: "Estimate Your Plan",
+
+                stat1Title: "₹999/mo",
+                stat1Desc: "Simple website subscription with low maintenance included.",
+                stat2Title: "Quit Anytime",
+                stat2Desc: "6-month agreement with zero lock-in or cancellation penalties.",
+                stat3Title: "₹9,999/mo",
+                stat3Desc: "Optional upgrade with full day-to-day website operations.",
+                stat4Title: "Custom Builds",
+                stat4Desc: "Need complex features? Tailored quotes based on exact scope.",
+
+                pricingKicker: "Honest, Straightforward Pricing",
+                pricingHeading: "Simple Websites Stay Affordable. Complex Apps Are Quoted Fairly.",
+                pricingSub: "No hidden retainers. Choose our ₹999/month simple website plan, add day-to-day operations for ₹9,999/month, or request a custom quote for complex platforms.",
+                perMonth: "/ month",
+
+                p1Badge: "Most Popular • Simple Sites",
+                p1Tag: "6-Mo Quit Anytime",
+                p1Title: "Simple Website + Low Maintenance",
+                p1Desc: "Ideal for local businesses, portfolios, clinics, consultants, and service landing pages.",
+                p1F1: "Clean, fast-loading responsive website (up to 5 simple pages)",
+                p1F2: "<strong>Low Maintenance Included:</strong> Uptime monitoring, SSL security & basic bug fixes",
+                p1F3: "<strong>6-Month Contract:</strong> Quit at any time with zero exit fees",
+                p1F4: "Mobile-first layout, WhatsApp click-to-chat & contact inquiry form",
+                p1F5: "Excludes daily content edits or custom web app logic",
+                p1Btn: "Choose ₹999/mo Plan",
+
+                p2Badge: "Full Care + Daily Ops",
+                p2Tag: "Hands-Free Management",
+                p2Title: "High Maintenance & Day-to-Day Operations",
+                p2Desc: "For active businesses that want us running their website's daily tasks and updates every single day.",
+                p2F1: "Everything in the ₹999/month Simple Website plan",
+                p2F2: "<strong>Day-to-Day Website Operations:</strong> Daily text, banner, offer & price updates",
+                p2F3: "<strong>Routine Site Administration:</strong> Daily backups, speed tuning & content publishing",
+                p2F4: "Priority same-day support directly with Abhishek Kumar",
+                p2F5: "Same 6-month quit-anytime freedom — downgrade or cancel anytime",
+                p2Btn: "Choose ₹9,999/mo Plan",
+
+                p3Badge: "Custom Architecture",
+                p3Tag: "Scope-Based",
+                p3Title: "Complex Websites & Web Apps",
+                p3Desc: "Our ₹999/mo plan covers simple websites only. Complex builds are priced transparently based on what you need.",
+                p3Price: "Custom Quote",
+                p3F1: "Multi-vendor marketplaces, custom SaaS dashboards & portals",
+                p3F2: "Complex databases, user authentication & role permissions",
+                p3F3: "Custom payment workflows, API integrations & booking engines",
+                p3F4: "Clear milestone pricing — pay only for the exact features you need",
+                p3Btn: "Request Custom Quote",
+
+                contractKicker: "Client-First Terms",
+                contractHeading: "Our 6-Month Contract Where You Can Quit Anytime.",
+                contractDesc: "Most agencies trap you in rigid yearly contracts or demand ₹30,000+ upfront before writing a single line of code. At <strong class=\"text-white\">nordhaat</strong>, our 6-month agreement gives you predictable monthly billing with total freedom to exit whenever you choose.",
+                contractNote: "<strong class=\"text-white\">Simple vs. Complex Rule:</strong> The ₹999/month subscription applies strictly to simple websites. If your project requires complex functionality, we provide a clear custom quote before starting.",
+                cStep1Title: "Launch at ₹999/mo",
+                cStep1Desc: "We design, build, and deploy your simple website with low maintenance included from day one.",
+                cStep2Title: "6-Month Term Structure",
+                cStep2Desc: "Your rate stays locked at ₹999/month throughout the 6-month term—no surprise price hikes.",
+                cStep3Title: "Quit Anytime Guarantee",
+                cStep3Desc: "Not satisfied or closing your project? Cancel in Month 1, 2, or 5—zero cancellation penalties.",
+                cStep4Title: "Switch Maintenance Anytime",
+                cStep4Desc: "Add ₹9,999/month whenever you need day-to-day operations, and drop back to ₹999/month anytime.",
+
+                portKicker: "What You Get for ₹999/mo",
+                portHeading: "Examples of Simple Websites We Build",
+                portSub: "Clean typography, fast mobile load times, clear call-to-actions, and zero bloat—built to convert visitors into customers.",
+                w1Badge: "₹999/mo Plan",
+                w1Meta: "3 Pages • 0.8s Load",
+                w1Title: "Local Clinic & Dental Studio",
+                w1Desc: "Service showcase, doctor profile, clinic hours, Google Maps location, and instant WhatsApp appointment button.",
+                w1FootL: "Low Maintenance Included",
+                w1FootR: "Simple Tier",
+
+                w2Badge: "₹9,999/mo Plan",
+                w2Meta: "Daily Ops Active",
+                w2Title: "Retail Catalogue & Offer Portal",
+                w2Desc: "Product showcase updated daily by our team—fresh festive banners, daily price updates, and active lead routing.",
+                w2FootL: "Day-to-Day Operations",
+                w2FootR: "High-Care Tier",
+
+                w3Badge: "Custom Quote",
+                w3Meta: "Full-Stack Build",
+                w3Title: "Custom Booking & SaaS Platform",
+                w3Desc: "User logins, automated payment gateways, custom admin dashboards, and database workflows tailored to your business.",
+                w3FootL: "Scope-Based Pricing",
+                w3FootR: "Complex Tier",
+
+                estKicker: "Interactive Calculator",
+                estHeading: "Estimate Your Monthly Website Cost",
+                estSub: "Select your website complexity and maintenance preference to see your exact monthly commitment.",
+                estStep1: "1. Select Website Complexity",
+                estSimpleTitle: "Simple Website",
+                estSimpleDesc: "Up to 5 pages, informational, portfolio, or business landing page.",
+                estComplexTitle: "Complex Website",
+                estCustomTag: "Custom",
+                estComplexDesc: "E-commerce, user dashboards, custom database, or API logic.",
+                estStep2: "2. Choose Maintenance & Operations Level",
+                estLowTitle: "Low Maintenance",
+                estIncludedTag: "Included",
+                estLowDesc: "SSL, uptime monitoring & essential security checks included.",
+                estHighTitle: "High Maintenance",
+                estHighDesc: "Full day-to-day website operations, daily edits & active management.",
+                estTermLabel: "Contract Term:",
+                estTermVal: "6 Months (Quit Anytime)",
+                estPenaltyLabel: "Cancellation Penalty:",
+                estPenaltyVal: "₹0 (Zero Lock-In)",
+                estLockBtn: "Lock In This Plan",
+
+                estOutSimpleLowBadge: "Simple Website + Low Maintenance",
+                estOutSimpleLowSummary: "Includes a clean simple website with low maintenance under a 6-month quit-anytime agreement.",
+                estOutSimpleHighBadge: "High Maintenance + Day-to-Day Operations",
+                estOutSimpleHighSummary: "Includes your simple website plus full day-to-day website operations, daily edits, and active site management.",
+                estOutComplexBadge: "Complex Website • Custom Architecture",
+                estOutComplexPrice: "Custom Quote",
+                estOutComplexSummary: "Complex websites with custom dashboards, e-commerce, or databases are quoted transparently based on the exact features you need.",
+
+                faqKicker: "Clear Answers",
+                faqHeading: "Frequently Asked Questions",
+                faq1Q: "How does the 6-month quit-anytime contract work?",
+                faq1A: "We sign a straightforward 6-month service agreement that locks in your ₹999/month rate. However, unlike traditional agencies, you are never trapped—you have the full right to cancel and quit the contract at any time with zero cancellation fees.",
+                faq2Q: "What is included in ₹999/month vs. ₹9,999/month?",
+                faq2A: "The <strong>₹999/month</strong> plan gives you a complete simple website with <strong>low maintenance</strong> (SSL security, uptime checks, and critical bug fixes). If you want our team handling <strong>day-to-day website operations</strong>—such as daily content updates, offer/price changes, banner swaps, and daily site management—you can upgrade to the <strong>₹9,999/month</strong> High-Maintenance plan anytime.",
+                faq3Q: "What counts as a \"Simple Website\" vs. a \"Complex Website\"?",
+                faq3A: "A <strong>Simple Website</strong> is a clean business profile, portfolio, clinic/service site, or landing page (up to 5 pages) without heavy backend software. A <strong>Complex Website</strong> includes custom e-commerce stores, user logins/dashboards, booking engines, or custom databases—for those, pricing depends on the exact features you need.",
+                faq4Q: "Can I start on ₹999/month and upgrade to ₹9,999/month later?",
+                faq4A: "Yes! You can launch your simple website at ₹999/month and activate the ₹9,999/month day-to-day operations upgrade during busy seasons or product launches, then switch back whenever you no longer need daily hands-on operations.",
+
+                contactKicker: "Start Today",
+                contactHeading: "Launch Your Website with nordhaat",
+                contactSub: "Reach out directly to founder <strong class=\"text-white\">Abhishek Kumar</strong> or send your requirements below.",
+                directEmailLabel: "Direct Email",
+                directPhoneLabel: "Call / WhatsApp",
+                formNameLabel: "Your Name *",
+                formNamePlaceholder: "e.g. Rohan Sharma",
+                formContactLabel: "Phone or Email *",
+                formContactPlaceholder: "e.g. +91 98765 43210",
+                formPlanLabel: "Select Plan",
+                opt0: "Simple Website + Low Maintenance (₹999/month • 6-Mo Quit Anytime)",
+                opt1: "High Maintenance + Day-to-Day Operations (₹9,999/month)",
+                opt2: "Complex Website / Custom Application (Custom Quote)",
+                formDetailsLabel: "Tell Us About Your Website",
+                formDetailsPlaceholder: "Describe your business, pages needed, or any custom features...",
+                formSubmitBtn: "Send Project Request",
+                feedbackHeading: "Request Prepared for Abhishek Kumar!",
+                feedbackOpenEmail: "Open in Email App",
+                feedbackMsg: (name, plan) => `Thank you, ${name}! Your inquiry for "${plan}" is ready to send to store@nordhaat.in.`,
+
+                footerFounded: "Founded by",
+                policyPrivacyLink: "Privacy Policy",
+                policyTermsLink: "Terms & Conditions",
+                policyRefundLink: "Refund & Cancellation Policy",
+                footerCopy: "© 2026 nordhaat. Simple websites at ₹999/mo • 6-month quit-anytime agreement.",
+                footerJurisdiction: "Patna, Bihar, India • Billing in INR (₹)",
+                modalCloseBtn: "Close"
+            },
+            hi: {
+                pageTitle: "nordhaat | ₹999/माह में सिंपल वेबसाइट • कभी भी छोड़ें",
+                brandTagline: "वेब स्टूडियो • भारत",
+                navPricing: "प्लान और कीमत",
+                navContract: "6-महीने की गारंटी",
+                navWork: "हमारे प्रोजेक्ट",
+                navEstimator: "खर्च कैलकुलेटर",
+                navFaq: "सवाल-जवाब",
+                navCta: "₹999/माह से शुरू करें",
+                mobileLangLabel: "भाषा चुनें / Language",
+                mobileNavContract: "6-महीने का Quit-Anytime कॉन्ट्रैक्ट",
+                mobileNavWork: "सिंपल वेबसाइट के उदाहरण",
+                mobileNavEstimator: "इंटरैक्टिव प्लान कैलकुलेटर",
+                mobileCta: "अपनी वेबसाइट शुरू करें — ₹999/माह",
+
+                heroBadge: "कोई भारी एडवांस फीस नहीं • 6-महीने का Quit-Anytime एग्रीमेंट",
+                heroTitlePre: "शानदार और तेज़ वेबसाइट सिर्फ ",
+                heroTitleHighlight: "₹999/माह",
+                heroTitlePost: " में। कभी भी छोड़ने की आज़ादी।",
+                heroSubtitle: "छोटे व्यवसायों, स्टार्टअप्स और लोकल ब्रांड्स के लिए बनी मोबाइल-फ्रेंडली वेबसाइट—लो मेंटेनेंस और पारदर्शी <strong class=\"text-white\">6-महीने के कॉन्ट्रैक्ट</strong> के साथ, जिसे आप जब चाहें बिना किसी पेनल्टी के छोड़ सकते हैं। रोज़ाना वेबसाइट संचालन के लिए <strong class=\"text-[#2dd4bf]\">₹9,999/माह</strong> प्लान चुनें।",
+                heroCtaPrimary: "₹999/माह प्लान देखें",
+                heroCtaSecondary: "अपना खर्च कैलकुलेट करें",
+
+                stat1Title: "₹999/माह",
+                stat1Desc: "सिंपल वेबसाइट सब्सक्रिप्शन, लो मेंटेनेंस सहित।",
+                stat2Title: "कभी भी छोड़ें",
+                stat2Desc: "6-महीने का एग्रीमेंट, बिना किसी लॉक-इन या पेनल्टी के।",
+                stat3Title: "₹9,999/माह",
+                stat3Desc: "रोज़मर्रा के वेबसाइट संचालन (Day-to-Day Ops) के साथ अपग्रेड।",
+                stat4Title: "कस्टम वेबसाइट",
+                stat4Desc: "जटिल फीचर्स चाहिए? आपकी ज़रूरत के हिसाब से सही कीमत।",
+
+                pricingKicker: "सीधी और पारदर्शी कीमतें",
+                pricingHeading: "सिंपल वेबसाइट किफायती दाम में। कॉम्प्लेक्स ऐप्स के लिए सही कोटेशन।",
+                pricingSub: "कोई छिपा हुआ चार्ज नहीं। ₹999/माह का सिंपल वेबसाइट प्लान चुनें, रोज़मर्रा के संचालन के लिए ₹9,999/माह जोड़ें, या कॉम्प्लेक्स प्रोजेक्ट के लिए कस्टम कोटेशन लें।",
+                perMonth: "/ माह",
+
+                p1Badge: "सबसे लोकप्रिय • सिंपल साइट्स",
+                p1Tag: "6-माह Quit Anytime",
+                p1Title: "सिंपल वेबसाइट + लो मेंटेनेंस",
+                p1Desc: "लोकल बिज़नेस, पोर्टफोलियो, क्लिनिक, कंसल्टेंट और सर्विस लैंडिंग पेज के लिए सबसे उपयुक्त।",
+                p1F1: "साफ और तेज़ लोड होने वाली रिस्पॉन्सिव वेबसाइट (5 सिंपल पेज तक)",
+                p1F2: "<strong>लो मेंटेनेंस शामिल:</strong> अपटाइम मॉनिटरिंग, SSL सुरक्षा और ज़रूरी बग फिक्स",
+                p1F3: "<strong>6-महीने का कॉन्ट्रैक्ट:</strong> बिना किसी एग्जिट फीस के कभी भी बंद करें",
+                p1F4: "मोबाइल-फर्स्ट डिज़ाइन, WhatsApp चैट बटन और कॉन्टैक्ट फॉर्म",
+                p1F5: "रोज़ाना कंटेंट बदलाव या कस्टम वेब ऐप लॉजिक इसमें शामिल नहीं है",
+                p1Btn: "₹999/माह प्लान चुनें",
+
+                p2Badge: "फुल केयर + डेली ऑप्स",
+                p2Tag: "पूरी तरह हैंड्स-फ्री मैनेजमेंट",
+                p2Title: "हाई मेंटेनेंस और डे-टू-डे ऑपरेशंस",
+                p2Desc: "उन सक्रिय व्यवसायों के लिए जो चाहते हैं कि हमारी टीम रोज़ाना उनकी वेबसाइट के काम और अपडेट संभाले।",
+                p2F1: "₹999/माह सिंपल वेबसाइट प्लान की सभी सुविधाएं शामिल",
+                p2F2: "<strong>डे-टू-डे वेबसाइट ऑपरेशंस:</strong> रोज़ाना टेक्स्ट, बैनर, ऑफर और कीमतों के अपडेट",
+                p2F3: "<strong>नियमित साइट एडमिनिस्ट्रेशन:</strong> दैनिक बैकअप, स्पीड ट्यूनिंग और कंटेंट पब्लिशिंग",
+                p2F4: "अभिषेक कुमार के साथ सीधे प्राथमिकता वाला सेम-डे सपोर्ट",
+                p2F5: "वही 6-महीने की Quit-Anytime आज़ादी — कभी भी डाउनग्रेड या रद्द करें",
+                p2Btn: "₹9,999/माह प्लान चुनें",
+
+                p3Badge: "कस्टम आर्किटेक्चर",
+                p3Tag: "ज़रूरत के अनुसार कीमत",
+                p3Title: "कॉम्प्लेक्स वेबसाइट और वेब ऐप्स",
+                p3Desc: "हमारा ₹999/माह प्लान केवल सिंपल वेबसाइट के लिए है। कॉम्प्लेक्स प्रोजेक्ट की कीमत आपकी ज़रूरत के हिसाब से तय होती है।",
+                p3Price: "कस्टम कोटेशन",
+                p3F1: "मल्टी-वेंडर मार्केटप्लेस, कस्टम SaaS डैशबोर्ड और पोर्टल",
+                p3F2: "कॉम्प्लेक्स डेटाबेस, यूज़र लॉगिन और रोल परमिशन",
+                p3F3: "कस्टम पेमेंट गेटवे वर्कफ़्लो, API इंटीग्रेशन और बुकिंग इंजन",
+                p3F4: "पारदर्शी माइलस्टोन कीमत — केवल उन्हीं फीचर्स के पैसे दें जिनकी आपको ज़रूरत है",
+                p3Btn: "कस्टम कोटेशन मांगें",
+
+                contractKicker: "ग्राहक-प्रथम शर्तें",
+                contractHeading: "हमारा 6-महीने का कॉन्ट्रैक्ट जिसे आप कभी भी छोड़ सकते हैं।",
+                contractDesc: "ज़्यादातर एजेंसियां आपको सालाना कॉन्ट्रैक्ट में फंसाती हैं या काम शुरू करने से पहले ₹30,000+ एडवांस मांगती हैं। <strong class=\"text-white\">nordhaat</strong> पर हमारा 6-महीने का एग्रीमेंट आपको तय मासिक बिलिंग के साथ कभी भी बाहर निकलने की पूरी आज़ादी देता है।",
+                contractNote: "<strong class=\"text-white\">सिंपल बनाम कॉम्प्लेक्स नियम:</strong> ₹999/माह का सब्सक्रिप्शन केवल सिंपल वेबसाइट पर लागू होता है। यदि आपके प्रोजेक्ट में जटिल फीचर्स हैं, तो हम शुरू करने से पहले स्पष्ट कस्टम कोटेशन देते हैं।",
+                cStep1Title: "₹999/माह में शुरुआत करें",
+                cStep1Desc: "हम पहले दिन से ही लो मेंटेनेंस के साथ आपकी सिंपल वेबसाइट डिज़ाइन, बिल्ड और लाइव करते हैं।",
+                cStep2Title: "6-महीने की तय अवधि",
+                cStep2Desc: "पूरे 6 महीने तक आपकी दर ₹999/माह पर लॉक रहती है—कोई अचानक कीमत बढ़ोतरी नहीं।",
+                cStep3Title: "कभी भी छोड़ने की गारंटी",
+                cStep3Desc: "संतुष्ट नहीं हैं या प्रोजेक्ट बंद कर रहे हैं? पहले, दूसरे या पांचवें महीने में कभी भी रद्द करें—शून्य पेनल्टी।",
+                cStep4Title: "मेंटेनेंस कभी भी बदलें",
+                cStep4Desc: "जब रोज़ाना संचालन चाहिए तो ₹9,999/माह जोड़ें, और ज़रूरत न होने पर वापस ₹999/माह पर आ जाएं।",
+
+                portKicker: "₹999/माह में आपको क्या मिलता है",
+                portHeading: "हमारी सिंपल वेबसाइट्स के उदाहरण",
+                portSub: "साफ डिज़ाइन, तेज़ मोबाइल लोडिंग, स्पष्ट कॉल-टू-एक्शन—जो विज़िटर्स को ग्राहक बनाने के लिए तैयार हैं।",
+                w1Badge: "₹999/माह प्लान",
+                w1Meta: "3 पेज • 0.8s लोड",
+                w1Title: "लोकल क्लिनिक और डेंटल स्टूडियो",
+                w1Desc: "सर्विस जानकारी, डॉक्टर प्रोफाइल, क्लिनिक का समय, गूगल मैप्स लोकेशन और WhatsApp अपॉइंटमेंट बटन।",
+                w1FootL: "लो मेंटेनेंस शामिल",
+                w1FootR: "सिंपल टियर",
+
+                w2Badge: "₹9,999/माह प्लान",
+                w2Meta: "डेली ऑप्स सक्रिय",
+                w2Title: "रिटेल कैटलॉग और ऑफर पोर्टल",
+                w2Desc: "हमारी टीम द्वारा रोज़ाना अपडेट किया जाने वाला प्रोडक्ट कैटलॉग—नए बैनर, दैनिक रेट अपडेट और लीड मैनेजमेंट।",
+                w2FootL: "डे-टू-डे ऑपरेशंस",
+                w2FootR: "हाई-केयर टियर",
+
+                w3Badge: "कस्टम कोटेशन",
+                w3Meta: "फुल-स्टैक बिल्ड",
+                w3Title: "कस्टम बुकिंग और SaaS प्लेटफॉर्म",
+                w3Desc: "यूज़र लॉगिन, ऑटोमेटेड पेमेंट गेटवे, कस्टम एडमिन डैशबोर्ड और आपके बिज़नेस के अनुसार डेटाबेस वर्कफ़्लो।",
+                w3FootL: "ज़रूरत के अनुसार कीमत",
+                w3FootR: "कॉम्प्लेक्स टियर",
+
+                estKicker: "इंटरैक्टिव कैलकुलेटर",
+                estHeading: "अपनी वेबसाइट का मासिक खर्च जानें",
+                estSub: "अपनी वेबसाइट की जटिलता और मेंटेनेंस स्तर चुनें और तुरंत अपना मासिक खर्च देखें।",
+                estStep1: "1. वेबसाइट का प्रकार चुनें",
+                estSimpleTitle: "सिंपल वेबसाइट",
+                estSimpleDesc: "5 पेज तक, बिज़नेस प्रोफाइल, पोर्टफोलियो या लैंडिंग पेज।",
+                estComplexTitle: "कॉम्प्लेक्स वेबसाइट",
+                estCustomTag: "कस्टम",
+                estComplexDesc: "ई-कॉमर्स, यूज़र डैशबोर्ड, कस्टम डेटाबेस या API लॉजिक।",
+                estStep2: "2. मेंटेनेंस और संचालन स्तर चुनें",
+                estLowTitle: "लो मेंटेनेंस",
+                estIncludedTag: "शामिल है",
+                estLowDesc: "SSL सुरक्षा, अपटाइम मॉनिटरिंग और बुनियादी सुरक्षा जांच शामिल।",
+                estHighTitle: "हाई मेंटेनेंस",
+                estHighDesc: "पूर्ण डे-टू-डे वेबसाइट ऑपरेशंस, दैनिक अपडेट और सक्रिय प्रबंधन।",
+                estTermLabel: "कॉन्ट्रैक्ट अवधि:",
+                estTermVal: "6 महीने (कभी भी छोड़ें)",
+                estPenaltyLabel: "रद्द करने की पेनल्टी:",
+                estPenaltyVal: "₹0 (कोई लॉक-इन नहीं)",
+                estLockBtn: "यह प्लान चुनें",
+
+                estOutSimpleLowBadge: "सिंपल वेबसाइट + लो मेंटेनेंस",
+                estOutSimpleLowSummary: "6-महीने के Quit-Anytime एग्रीमेंट के तहत लो मेंटेनेंस के साथ एक साफ सिंपल वेबसाइट शामिल है।",
+                estOutSimpleHighBadge: "हाई मेंटेनेंस + डे-टू-डे ऑपरेशंस",
+                estOutSimpleHighSummary: "आपकी सिंपल वेबसाइट के साथ पूर्ण डे-टू-डे वेबसाइट ऑपरेशंस, दैनिक एडिट और सक्रिय साइट प्रबंधन शामिल है।",
+                estOutComplexBadge: "कॉम्प्लेक्स वेबसाइट • कस्टम आर्किटेक्चर",
+                estOutComplexPrice: "कस्टम कोटेशन",
+                estOutComplexSummary: "कस्टम डैशबोर्ड, ई-कॉमर्स या डेटाबेस वाली कॉम्प्लेक्स वेबसाइटों की कीमत आपके फीचर्स के आधार पर पारदर्शी रूप से तय की जाती है।",
+
+                faqKicker: "स्पष्ट उत्तर",
+                faqHeading: "अक्सर पूछे जाने वाले सवाल (FAQ)",
+                faq1Q: "6-महीने का Quit-Anytime कॉन्ट्रैक्ट कैसे काम करता है?",
+                faq1A: "हम एक सरल 6-महीने का सर्विस एग्रीमेंट करते हैं जो आपकी ₹999/माह की दर को लॉक करता है। हालांकि, पारंपरिक एजेंसियों के विपरीत आप कभी फंसे नहीं रहते—आप बिना किसी कैंसलेशन फीस के कभी भी कॉन्ट्रैक्ट रद्द कर सकते हैं।",
+                faq2Q: "₹999/माह और ₹9,999/माह प्लान में क्या अंतर है?",
+                faq2A: "<strong>₹999/माह</strong> प्लान में आपको <strong>लो मेंटेनेंस</strong> (SSL सुरक्षा, अपटाइम जांच और ज़रूरी बग फिक्स) के साथ पूरी सिंपल वेबसाइट मिलती है। यदि आप चाहते हैं कि हमारी टीम <strong>डे-टू-डे वेबसाइट ऑपरेशंस</strong>—जैसे रोज़ाना कंटेंट अपडेट, ऑफर/कीमत बदलाव, बैनर बदलना और दैनिक साइट प्रबंधन—संभाले, तो आप कभी भी <strong>₹9,999/माह</strong> हाई-मेंटेनेंस प्लान में अपग्रेड कर सकते हैं।",
+                faq3Q: "\"सिंपल वेबसाइट\" और \"कॉम्प्लेक्स वेबसाइट\" में क्या अंतर है?",
+                faq3A: "<strong>सिंपल वेबसाइट</strong> एक साफ बिज़नेस प्रोफाइल, पोर्टफोलियो, क्लिनिक/सर्विस साइट या लैंडिंग पेज (5 पेज तक) है जिसमें भारी बैकएंड सॉफ्टवेयर नहीं होता। <strong>कॉम्प्लेक्स वेबसाइट</strong> में कस्टम ई-कॉमर्स स्टोर, यूज़र लॉगिन/डैशबोर्ड, बुकिंग इंजन या कस्टम डेटाबेस शामिल होते हैं—इनकी कीमत आपके आवश्यक फीचर्स पर निर्भर करती है।",
+                faq4Q: "क्या मैं ₹999/माह से शुरू करके बाद में ₹9,999/माह में अपग्रेड कर सकता हूँ?",
+                faq4A: "जी हाँ! आप अपनी सिंपल वेबसाइट ₹999/माह पर शुरू कर सकते हैं और व्यस्त सीज़न या नए ऑफर के समय ₹9,999/माह डे-टू-डे ऑपरेशंस अपग्रेड सक्रिय कर सकते हैं, और ज़रूरत पूरी होने पर वापस ₹999/माह पर आ सकते हैं।",
+
+                contactKicker: "आज ही शुरू करें",
+                contactHeading: "nordhaat के साथ अपनी वेबसाइट लॉन्च करें",
+                contactSub: "संस्थापक <strong class=\"text-white\">अभिषेक कुमार</strong> से सीधे संपर्क करें या नीचे अपनी आवश्यकता भेजें।",
+                directEmailLabel: "डायरेक्ट ईमेल",
+                directPhoneLabel: "कॉल / WhatsApp",
+                formNameLabel: "आपका नाम *",
+                formNamePlaceholder: "जैसे: रोहन शर्मा",
+                formContactLabel: "फ़ोन या ईमेल *",
+                formContactPlaceholder: "जैसे: +91 98765 43210",
+                formPlanLabel: "प्लान चुनें",
+                opt0: "सिंपल वेबसाइट + लो मेंटेनेंस (₹999/माह • 6-माह Quit Anytime)",
+                opt1: "हाई मेंटेनेंस + डे-टू-डे ऑपरेशंस (₹9,999/माह)",
+                opt2: "कॉम्प्लेक्स वेबसाइट / कस्टम एप्लिकेशन (कस्टम कोटेशन)",
+                formDetailsLabel: "अपनी वेबसाइट के बारे में बताएं",
+                formDetailsPlaceholder: "अपने बिज़नेस, ज़रूरी पेजों या किसी विशेष फीचर के बारे में लिखें...",
+                formSubmitBtn: "प्रोजेक्ट रिक्वेस्ट भेजें",
+                feedbackHeading: "अभिषेक कुमार के लिए रिक्वेस्ट तैयार है!",
+                feedbackOpenEmail: "ईमेल ऐप में खोलें",
+                feedbackMsg: (name, plan) => `धन्यवाद, ${name}! "${plan}" के लिए आपकी रिक्वेस्ट store@nordhaat.in पर भेजने के लिए तैयार है।`,
+
+                footerFounded: "संस्थापक:",
+                policyPrivacyLink: "गोपनीयता नीति (Privacy Policy)",
+                policyTermsLink: "नियम एवं शर्तें (Terms)",
+                policyRefundLink: "रिफंड और कैंसलेशन नीति",
+                footerCopy: "© 2026 nordhaat. ₹999/माह में सिंपल वेबसाइट • 6-महीने का Quit-Anytime एग्रीमेंट।",
+                footerJurisdiction: "पटना, बिहार, भारत • बिलिंग INR (₹) में",
+                modalCloseBtn: "बंद करें"
+            }
+        };
+
+        // Razorpay-Ready Legal Policies (English & Hindi)
+        const legalPolicies = {
+            en: {
+                privacy: {
+                    title: "Privacy Policy — nordhaat",
+                    html: `
+                        <p><strong>Effective Date:</strong> January 1, 2026 • <strong>Entity:</strong> nordhaat (Founded by Abhishek Kumar, Patna, Bihar, India)</p>
+                        <p><strong>1. Information We Collect:</strong> When you request a quote, subscribe to a monthly website plan, or contact us at <code>store@nordhaat.in</code>, we collect your name, phone number, email address, and business project details.</p>
+                        <p><strong>2. Payment Security:</strong> Online subscription and invoice payments are processed securely via PCI-DSS compliant payment gateways (such as Razorpay). We never store your full card numbers, CVV, or net-banking passwords on our servers.</p>
+                        <p><strong>3. Data Usage & Sharing:</strong> Your information is used strictly to build, host, maintain, and support your website and communicate billing updates. We never sell or rent client data to third parties.</p>
+                        <p><strong>4. Contact for Privacy Queries:</strong> Email <a href="mailto:store@nordhaat.in" class="text-[#38bdf8] underline">store@nordhaat.in</a> or call +91 9334864695.</p>
+                    `
+                },
+                terms: {
+                    title: "Terms & Conditions — nordhaat",
+                    html: `
+                        <p><strong>1. Subscription Plans:</strong> The <strong>₹999/month</strong> plan covers Simple Websites (up to 5 informational pages) with Low Maintenance (SSL, uptime checks, and critical bug fixes). The <strong>₹9,999/month</strong> plan includes full Day-to-Day Website Operations (daily content, offer, and banner updates).</p>
+                        <p><strong>2. Complex Projects:</strong> E-commerce platforms, custom SaaS applications, user dashboards, and custom database systems fall outside the ₹999/month simple tier and are billed via separate custom milestone quotes.</p>
+                        <p><strong>3. 6-Month Quit-Anytime Agreement:</strong> Standard website subscriptions operate under a 6-month rate-locked contract. Clients retain the right to cancel and exit the contract at any time without exit penalties.</p>
+                        <p><strong>4. Client Content Responsibility:</strong> Clients confirm they hold legal rights to all logos, text, and images provided for publication on their website.</p>
+                    `
+                },
+                refund: {
+                    title: "Refund & Cancellation Policy — nordhaat",
+                    html: `
+                        <p><strong>1. Quit-Anytime Cancellation:</strong> You may cancel your ₹999/month or ₹9,999/month subscription at any time by emailing <a href="mailto:store@nordhaat.in" class="text-[#38bdf8] underline">store@nordhaat.in</a> or messaging +91 9334864695 prior to your next monthly billing cycle. Future monthly auto-debits/invoices stop immediately with ₹0 cancellation fee.</p>
+                        <p><strong>2. Monthly Billing Refunds:</strong> Because website design, server provisioning, and daily operations begin immediately upon payment, already-billed active monthly cycles are non-refundable once work or hosting for that month has commenced. If a duplicate payment occurs due to a technical gateway error, 100% of the duplicate amount is refunded within 5–7 business days to the original payment method.</p>
+                        <p><strong>3. Plan Downgrades:</strong> Clients on the ₹9,999/month Day-to-Day Operations plan may downgrade back to ₹999/month effective from the next billing cycle.</p>
+                    `
+                }
+            },
+            hi: {
+                privacy: {
+                    title: "गोपनीयता नीति (Privacy Policy) — nordhaat",
+                    html: `
+                        <p><strong>प्रभावी तिथि:</strong> 1 जनवरी 2026 • <strong>संस्थान:</strong> nordhaat (संस्थापक: अभिषेक कुमार, पटना, बिहार, भारत)</p>
+                        <p><strong>1. हम कौन सी जानकारी एकत्र करते हैं:</strong> जब आप कोटेशन मांगते हैं, मासिक वेबसाइट प्लान लेते हैं, या <code>store@nordhaat.in</code> पर संपर्क करते हैं, तो हम आपका नाम, फ़ोन नंबर, ईमेल और प्रोजेक्ट विवरण एकत्र करते हैं।</p>
+                        <p><strong>2. भुगतान सुरक्षा:</strong> ऑनलाइन पेमेंट सुरक्षित और PCI-DSS प्रमाणित पेमेंट गेटवे (जैसे Razorpay) के माध्यम से प्रोसेस किए जाते हैं। हम आपके कार्ड नंबर या बैंकिंग पासवर्ड अपने सर्वर पर सेव नहीं करते।</p>
+                        <p><strong>3. डेटा उपयोग:</strong> आपकी जानकारी का उपयोग केवल आपकी वेबसाइट बनाने, होस्ट करने और सपोर्ट देने के लिए किया जाता है। हम किसी भी तीसरे पक्ष को आपका डेटा नहीं बेचते।</p>
+                        <p><strong>4. संपर्क:</strong> किसी भी प्रश्न के लिए <a href="mailto:store@nordhaat.in" class="text-[#38bdf8] underline">store@nordhaat.in</a> पर ईमेल करें या +91 9334864695 पर कॉल करें।</p>
+                    `
+                },
+                terms: {
+                    title: "नियम एवं शर्तें (Terms & Conditions) — nordhaat",
+                    html: `
+                        <p><strong>1. सब्सक्रिप्शन प्लान:</strong> <strong>₹999/माह</strong> प्लान में लो मेंटेनेंस (SSL, अपटाइम जांच और ज़रूरी बग फिक्स) के साथ सिंपल वेबसाइट (5 पेज तक) शामिल है। <strong>₹9,999/माह</strong> प्लान में पूर्ण डे-टू-डे वेबसाइट ऑपरेशंस (रोज़ाना कंटेंट, ऑफर और बैनर अपडेट) शामिल हैं।</p>
+                        <p><strong>2. कॉम्प्लेक्स प्रोजेक्ट्स:</strong> ई-कॉमर्स स्टोर, कस्टम SaaS ऐप्स, यूज़र डैशबोर्ड और कस्टम डेटाबेस सिस्टम ₹999/माह सिंपल प्लान में शामिल नहीं हैं और इनके लिए अलग से कस्टम कोटेशन दिया जाता है।</p>
+                        <p><strong>3. 6-महीने का Quit-Anytime एग्रीमेंट:</strong> हमारे स्टैंडर्ड प्लान 6-महीने के तय रेट कॉन्ट्रैक्ट पर चलते हैं, लेकिन ग्राहक बिना किसी पेनल्टी के कभी भी कॉन्ट्रैक्ट रद्द कर सकते हैं।</p>
+                        <p><strong>4. कंटेंट अधिकार:</strong> ग्राहक यह सुनिश्चित करते हैं कि वेबसाइट पर लगाने के लिए दिए गए सभी लोगो, टेक्स्ट और फ़ोटो उनके वैध अधिकार में हैं।</p>
+                    `
+                },
+                refund: {
+                    title: "रिफंड और कैंसलेशन नीति — nordhaat",
+                    html: `
+                        <p><strong>1. कभी भी रद्द करें (Quit-Anytime):</strong> आप अगले मासिक बिलिंग चक्र से पहले <a href="mailto:store@nordhaat.in" class="text-[#38bdf8] underline">store@nordhaat.in</a> पर ईमेल या +91 9334864695 पर संदेश भेजकर अपना ₹999/माह या ₹9,999/माह प्लान कभी भी रद्द कर सकते हैं। इसमें ₹0 कैंसलेशन फीस है।</p>
+                        <p><strong>2. मासिक रिफंड नियम:</strong> चूंकि भुगतान के तुरंत बाद वेबसाइट डिज़ाइन, सर्वर सेटअप और संचालन शुरू हो जाता है, इसलिए चालू महीने का शुल्क कार्य शुरू होने के बाद रिफंड योग्य नहीं है। यदि तकनीकी त्रुटि से दोहरा भुगतान (Duplicate Payment) हो जाता है, तो 5–7 कार्यदिवसों में 100% राशि मूल माध्यम में वापस कर दी जाती है।</p>
+                        <p><strong>3. प्लान डाउनग्रेड:</strong> ₹9,999/माह डे-टू-डे ऑपरेशंस प्लान के ग्राहक अगले बिलिंग चक्र से वापस ₹999/माह प्लान पर आ सकते हैं।</p>
+                    `
+                }
+            }
+        };
+
+        let currentLang = 'en';
+        let estType = 'simple';
+        let estMaint = 'low';
+
+        // Apply selected language across all DOM elements
+        function setLanguage(lang) {
+            currentLang = (lang === 'hi') ? 'hi' : 'en';
+            try {
+                localStorage.setItem('nordhaat_lang', currentLang);
+            } catch (e) {}
+
+            document.documentElement.lang = currentLang;
+            const dict = translations[currentLang];
+            document.title = dict.pageTitle;
+
+            // Update active styling on all EN / हिंदी toggle pills
+            document.querySelectorAll('.lang-btn-en').forEach(btn => {
+                btn.classList.toggle('lang-pill-active', currentLang === 'en');
+            });
+            document.querySelectorAll('.lang-btn-hi').forEach(btn => {
+                btn.classList.toggle('lang-pill-active', currentLang === 'hi');
+            });
+
+            // Plain text translations
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            // Rich HTML translations
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (dict[key] !== undefined) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            // Form placeholders & select options
+            document.getElementById('client-name').placeholder = dict.formNamePlaceholder;
+            document.getElementById('client-contact').placeholder = dict.formContactPlaceholder;
+            document.getElementById('project-details').placeholder = dict.formDetailsPlaceholder;
+
+            document.getElementById('opt-plan-0').textContent = dict.opt0;
+            document.getElementById('opt-plan-0').value = dict.opt0;
+            document.getElementById('opt-plan-1').textContent = dict.opt1;
+            document.getElementById('opt-plan-1').value = dict.opt1;
+            document.getElementById('opt-plan-2').textContent = dict.opt2;
+            document.getElementById('opt-plan-2').value = dict.opt2;
+
+            // Refresh dynamic estimator readout in active language
+            updateEstimatorUI();
+        }
+
+        // Mobile Navigation Drawer Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        function toggleMobileMenu(forceClose = false) {
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            if (forceClose || isOpen) {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+                mobileBtn.setAttribute('aria-expanded', 'false');
+            } else {
+                mobileMenu.classList.remove('hidden');
+                iconOpen.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+                mobileBtn.setAttribute('aria-expanded', 'true');
+            }
+        }
+
+        mobileBtn.addEventListener('click', () => toggleMobileMenu());
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => toggleMobileMenu(true));
+        });
+
+        // Interactive Estimator Logic
+        function updateEstimatorUI() {
+            const dict = translations[currentLang];
+            const btnSimple = document.getElementById('est-type-simple');
+            const btnComplex = document.getElementById('est-type-complex');
+            const btnLow = document.getElementById('est-maint-low');
+            const btnHigh = document.getElementById('est-maint-high');
+            const maintGroup = document.getElementById('est-maintenance-group');
+
+            const badge = document.getElementById('est-badge');
+            const price = document.getElementById('est-price');
+            const period = document.getElementById('est-period');
+            const summary = document.getElementById('est-summary');
+
+            btnSimple.classList.toggle('active', estType === 'simple');
+            btnComplex.classList.toggle('active', estType === 'complex');
+            btnLow.classList.toggle('active', estMaint === 'low');
+            btnHigh.classList.toggle('active', estMaint === 'high');
+
+            if (estType === 'complex') {
+                maintGroup.classList.add('opacity-50', 'pointer-events-none');
+                badge.textContent = dict.estOutComplexBadge;
+                price.textContent = dict.estOutComplexPrice;
+                period.textContent = '';
+                summary.textContent = dict.estOutComplexSummary;
+            } else {
+                maintGroup.classList.remove('opacity-50', 'pointer-events-none');
+                if (estMaint === 'low') {
+                    badge.textContent = dict.estOutSimpleLowBadge;
+                    price.textContent = '₹999';
+                    period.textContent = dict.perMonth;
+                    summary.textContent = dict.estOutSimpleLowSummary;
+                } else {
+                    badge.textContent = dict.estOutSimpleHighBadge;
+                    price.textContent = '₹9,999';
+                    period.textContent = dict.perMonth;
+                    summary.textContent = dict.estOutSimpleHighSummary;
+                }
+            }
+        }
+
+        function setEstimatorType(type) {
+            estType = type;
+            updateEstimatorUI();
+        }
+
+        function setEstimatorMaint(maint) {
+            estMaint = maint;
+            updateEstimatorUI();
+        }
+
+        function selectPlanAndScroll(planKey) {
+            const selectEl = document.getElementById('selected-plan');
+            if (planKey === 'simple') {
+                selectEl.selectedIndex = 0;
+            } else if (planKey === 'high') {
+                selectEl.selectedIndex = 1;
+            } else {
+                selectEl.selectedIndex = 2;
+            }
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function applyEstimateToForm() {
+            if (estType === 'complex') {
+                selectPlanAndScroll('complex');
+            } else if (estMaint === 'high') {
+                selectPlanAndScroll('high');
+            } else {
+                selectPlanAndScroll('simple');
+            }
+        }
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('svg');
+                const isHidden = content.classList.contains('hidden');
+
+                document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+                document.querySelectorAll('.faq-btn svg').forEach(i => i.classList.remove('rotate-180'));
+
+                if (isHidden) {
+                    content.classList.remove('hidden');
+                    if (icon) icon.classList.add('rotate-180');
+                }
+            });
+        });
+
+        // Inquiry Form Handler
+        document.getElementById('inquiry-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const dict = translations[currentLang];
+            const name = document.getElementById('client-name').value.trim();
+            const contact = document.getElementById('client-contact').value.trim();
+            const plan = document.getElementById('selected-plan').value;
+            const details = document.getElementById('project-details').value.trim();
+
+            const subject = encodeURIComponent(`New Website Inquiry (${plan}) - ${name}`);
+            const body = encodeURIComponent(
+                `Hi Abhishek,\n\nI would like to start a project with nordhaat.\n\n` +
+                `Name: ${name}\n` +
+                `Contact: ${contact}\n` +
+                `Selected Plan: ${plan}\n` +
+                `Project Details: ${details || 'N/A'}\n`
+            );
+
+            const mailtoUrl = `mailto:store@nordhaat.in?subject=${subject}&body=${body}`;
+            document.getElementById('mailto-launch').setAttribute('href', mailtoUrl);
+            document.getElementById('form-feedback-text').textContent = dict.feedbackMsg(name, plan);
+            document.getElementById('form-feedback').classList.remove('hidden');
+        });
+
+        // Policy Modal Controls
+        const policyModal = document.getElementById('policy-modal');
+        function openPolicyModal(type) {
+            const policy = legalPolicies[currentLang][type];
+            if (!policy) return;
+            document.getElementById('policy-modal-title').textContent = policy.title;
+            document.getElementById('policy-modal-body').innerHTML = policy.html;
+            policyModal.classList.remove('hidden');
+        }
+
+        function closePolicyModal() {
+            policyModal.classList.add('hidden');
+        }
+
+        policyModal.addEventListener('click', (e) => {
+            if (e.target === policyModal) closePolicyModal();
+        });
+
+        // Initialize saved language on load
+        (function initLanguage() {
+            let saved = 'en';
+            try {
+                saved = localStorage.getItem('nordhaat_lang') || 'en';
+            } catch (e) {}
+            setLanguage(saved);
+        })();
+    </script>
+</body>
+</html>
